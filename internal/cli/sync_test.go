@@ -6403,11 +6403,13 @@ func TestRunSync_RestoresCodexCarrilAssignments(t *testing.T) {
 				if err != nil {
 					t.Fatal(err)
 				}
+				// The persisted selection stays compatible while the prompt uses available Luna IDs.
 				for _, row := range []string{
 					"| `odd-explorer` | `" + tt.want["sdd-cheap"] + "` |",
 					"| `odd-worker` | `" + tt.want["sdd-mid"] + "` |",
 					"| `odd-verify` | `" + tt.want["sdd-strong"] + "` |",
 				} {
+					row = strings.ReplaceAll(row, "gpt-6.1-luna", "gpt-6-luna")
 					if !strings.Contains(string(prompt), row) {
 						t.Errorf("run %d missing %q", run+1, row)
 					}

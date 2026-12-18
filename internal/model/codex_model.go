@@ -381,6 +381,10 @@ func RenderCodexODDAssignments(phaseModels map[string]string, efforts map[string
 		if phaseModels[role.Role] != "" {
 			modelID = phaseModels[role.Role]
 		}
+		// Migrate legacy Luna assignments at render time without rewriting stored presets.
+		if modelID == "gpt-6.1-luna" {
+			modelID = "gpt-6-luna"
+		}
 		effort := efforts[role.Role]
 		if !effort.Valid() {
 			effort = defaults.Effort

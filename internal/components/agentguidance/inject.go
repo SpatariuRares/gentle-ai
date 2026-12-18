@@ -122,7 +122,7 @@ func InjectRoutingWithOptions(targetDir string, agent model.AgentID, options Rou
 		if err := system.ValidateCodexHome(targetDir); err != nil {
 			return Result{}, err
 		}
-		rendered += "\n\n### Codex ODD worker assignments\n\nUse the exact model and reasoning_effort for the selected worker class when calling `spawn_agent`; set `fork_turns: \"none\"` for overrides. These assignments apply to ODD delegation, not native RDD review.\n\n" +
+		rendered += "\n\n### Codex ODD worker assignments\n\nCheck the live model list before delegation. If a listed model or effort is unavailable, inherit the parent model and effort without overrides and report the fallback. Otherwise use the exact model and reasoning_effort for the selected worker class when calling `spawn_agent`; set `fork_turns: \"none\"` for overrides. These assignments apply to ODD delegation, not native RDD review.\n\n" +
 			model.RenderCodexODDAssignments(options.CodexPhaseModelAssignments, options.CodexModelAssignments, options.CodexCarrilModelAssignments)
 	}
 	if agent == model.AgentClaudeCode {

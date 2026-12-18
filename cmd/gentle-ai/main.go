@@ -5,16 +5,24 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"slices"
 	"syscall"
 
 	"github.com/gentleman-programming/gentle-ai/v5/internal/app"
 	"github.com/gentleman-programming/gentle-ai/v5/internal/shellinstaller"
+	"github.com/gentleman-programming/gentle-ai/v5/internal/update"
 )
 
 // version is set by GoReleaser via ldflags at build time.
 var version = "dev"
 
 func main() {
+	// Fork builds are replaced only by the explicit, fast-forward installer.
+	if err := os.Setenv("GENTLE_AI_NO_SELF_UPDATE", "1"); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	update.Tools = slices.DeleteFunc(update.Tools, func(t update.ToolInfo) bool { return t.Name == "gentle-ai" })
 	app.Version = app.ResolveVersion(version)
 
 	if err := app.Run(); err != nil {

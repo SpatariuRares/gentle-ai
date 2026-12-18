@@ -26,7 +26,7 @@ import (
 
 const (
 	userReviewedListSchema = "gentle-shell-reviewed-suppliers/v1"
-	userReviewedListURL    = "https://raw.githubusercontent.com/Gentleman-Programming/gentle-ai/main/scripts/gentle-pi-suppliers.json"
+	userReviewedListURL    = "https://raw.githubusercontent.com/SpatariuRares/gentle-ai/main/scripts/gentle-pi-suppliers.json"
 	userReviewedListBound  = 256 << 10
 	userReviewedListAgent  = "gentle-shell-installer"
 )

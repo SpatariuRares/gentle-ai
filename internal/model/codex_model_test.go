@@ -424,12 +424,12 @@ func TestCodexODDPresetsRetainEffortPolicyWithoutSDDPhaseKeys(t *testing.T) {
 		rows   []string
 	}{
 		{"low cost", model.CodexModelPresetLowCost, []string{
-			"| `odd-explorer` | `gpt-6.1-luna` | `high` |",
-			"| `odd-worker` | `gpt-6.1-luna` | `medium` |",
+			"| `odd-explorer` | `gpt-6-luna` | `high` |",
+			"| `odd-worker` | `gpt-6-luna` | `medium` |",
 			"| `odd-verify` | `gpt-6.1-sol` | `medium` |",
 		}},
 		{"powerful", model.CodexModelPresetPowerful, []string{
-			"| `odd-explorer` | `gpt-6.1-luna` | `high` |",
+			"| `odd-explorer` | `gpt-6-luna` | `high` |",
 			"| `odd-worker` | `gpt-6.1-sol` | `high` |",
 			"| `odd-verify` | `gpt-6.1-astra` | `xhigh` |",
 		}},
@@ -462,12 +462,12 @@ func TestCodexODDPresetCarrilModelAndEffortMatrix(t *testing.T) {
 		rows   []string
 	}{
 		{"low cost", model.CodexPresetLowCost, []string{
-			"| `odd-explorer` | `gpt-6.1-luna` | `high` |",
-			"| `odd-worker` | `gpt-6.1-luna` | `medium` |",
+			"| `odd-explorer` | `gpt-6-luna` | `high` |",
+			"| `odd-worker` | `gpt-6-luna` | `medium` |",
 			"| `odd-verify` | `gpt-6.1-sol` | `medium` |",
 		}},
 		{"powerful", model.CodexPresetPowerful, []string{
-			"| `odd-explorer` | `gpt-6.1-luna` | `high` |",
+			"| `odd-explorer` | `gpt-6-luna` | `high` |",
 			"| `odd-worker` | `gpt-6.1-sol` | `high` |",
 			"| `odd-verify` | `gpt-6.1-astra` | `xhigh` |",
 		}},
@@ -491,7 +491,7 @@ func TestCodexODDEffortFallbackIgnoresUnrelatedSDDEffort(t *testing.T) {
 			efforts["odd-worker"] = effort
 		}
 		out := model.RenderCodexODDAssignments(nil, efforts, nil)
-		if !strings.Contains(out, "| `odd-worker` | `gpt-6.1-luna` | `high` |") {
+		if !strings.Contains(out, "| `odd-worker` | `gpt-6-luna` | `high` |") {
 			t.Errorf("missing/invalid role effort %q inherited unrelated SDD effort: %s", effort, out)
 		}
 	}
@@ -506,14 +506,14 @@ func TestCodexODDAssignmentsDefaultsAndOverrides(t *testing.T) {
 		rows    []string
 	}{
 		{"recommended fallback", nil, nil, nil, []string{
-			"| `odd-explorer` | `gpt-6.1-luna` | `high` |",
-			"| `odd-worker` | `gpt-6.1-luna` | `high` |",
+			"| `odd-explorer` | `gpt-6-luna` | `high` |",
+			"| `odd-worker` | `gpt-6-luna` | `high` |",
 			"| `odd-verify` | `gpt-6.1-sol` | `medium` |",
 		}},
 		{"custom overrides", map[string]string{"odd-worker": "gpt-6.1-astra", "rdd-risk": "gpt-6.1-astra"},
 			map[string]model.CodexEffort{"odd-worker": model.CodexEffortXHigh},
 			map[string]string{"sdd-cheap": "gpt-6.1-luna", "sdd-mid": "gpt-6.1-sol", "sdd-strong": "gpt-6.1-astra"}, []string{
-				"| `odd-explorer` | `gpt-6.1-luna` | `high` |",
+				"| `odd-explorer` | `gpt-6-luna` | `high` |",
 				"| `odd-worker` | `gpt-6.1-astra` | `xhigh` |",
 				"| `odd-verify` | `gpt-6.1-astra` | `medium` |",
 			}},

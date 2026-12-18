@@ -2037,8 +2037,8 @@ func TestTuiSyncMigratesLegacyCodexCarrilDefaults(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, row := range []string{
-		"| `odd-explorer` | `gpt-6.1-luna` | `high` |",
-		"| `odd-worker` | `gpt-6.1-luna` | `high` |",
+		"| `odd-explorer` | `gpt-6-luna` | `high` |",
+		"| `odd-worker` | `gpt-6-luna` | `high` |",
 		"| `odd-verify` | `gpt-6.1-sol` | `medium` |",
 	} {
 		if !strings.Contains(string(body), row) {

@@ -60,6 +60,13 @@ func protocolPassiveCapture() string {
 	return extractProtocolSection(protocolAssetContent(), "passive-capture")
 }
 
+// Codex can load managed guidance in sessions without the Engram MCP server.
+func codexProtocol(content string) string {
+	const intro = "You have access to Engram, a persistent memory system that survives across sessions and compactions.\nThis protocol is MANDATORY and ALWAYS ACTIVE — not something you activate on demand."
+	const conditional = "Apply this protocol whenever Engram tools are available. If mem_current_project is absent, skip Engram reads and writes for this session, report the limitation once and continue local work. Never guess a workspace or project."
+	return strings.Replace(content, intro, conditional, 1)
+}
+
 // codexInstructions renders the Codex model_instructions_file content: the
 // full protocol text concatenated with the passive-capture section, in that
 // order (design.md Decision 3 — concatenation, not replacement, so PASSIVE
@@ -120,6 +127,9 @@ func engramVersionMeetsFloor(version string) bool {
 // binary version string (see InjectOptions.Version), threaded from
 // VerifyVersion() by the caller (internal/cli/run.go) before injection runs.
 func protocolFor(agent model.AgentID, opts InjectOptions) string {
+	if agent == model.AgentCodex {
+		return codexProtocol(protocolFull())
+	}
 	if IsVerifiedSlimAdapter(agent, opts.Version) {
 		return protocolSlim()
 	}

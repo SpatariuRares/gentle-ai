@@ -3935,6 +3935,12 @@ func TestProtocolForSelectsSlimOrFullPerDecision1Matrix(t *testing.T) {
 		t.Run(string(tt.agent), func(t *testing.T) {
 			got := protocolFor(tt.agent, InjectOptions{Version: aboveFloorVersion})
 			want := full
+			if tt.agent == model.AgentCodex {
+				if !strings.Contains(got, "If mem_current_project is absent") {
+					t.Fatal("missing Codex fallback for unavailable Engram")
+				}
+				want = codexProtocol(full)
+			}
 			if tt.wantSlim {
 				want = slim
 			}

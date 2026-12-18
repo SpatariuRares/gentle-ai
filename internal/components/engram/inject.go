@@ -1241,7 +1241,7 @@ func writeCodexInstructionFiles(homeDir string) (instructionsPath, compactPath s
 	instructionsPath = filepath.Join(codexDir, "engram-instructions.md")
 	compactPath = filepath.Join(codexDir, "engram-compact-prompt.md")
 
-	instrContent := codexInstructions()
+	instrContent := codexProtocol(codexInstructions())
 	instrWrite, err := filemerge.WriteFileAtomic(instructionsPath, []byte(instrContent), 0o644)
 	if err != nil {
 		return "", "", false, nil, fmt.Errorf("write codex engram-instructions.md: %w", err)

@@ -692,7 +692,17 @@ func personaContent(agent model.AgentID, persona model.PersonaID, residualConten
 	case model.PersonaCustom:
 		return ""
 	default:
-		return gentlemanPersonaContent(agent)
+		content := gentlemanPersonaContent(agent)
+		if agent == model.AgentCodex {
+			lines := strings.Split(content, "\n")
+			for i, line := range lines {
+				if strings.HasPrefix(line, "**Self-check BEFORE every response**") {
+					lines[i] = "At the start of a task or when scope changes, load explicitly requested skills and the most specific applicable guidance before acting. Reuse unchanged guidance already in context. For duplicate names, honor an explicit path first, then prefer the project skill, then the registry winner among available paths."
+				}
+			}
+			return strings.Join(lines, "\n")
+		}
+		return content
 	}
 }
 
